@@ -7,6 +7,19 @@ export const metadata: Metadata = {
   title: 'Compare Price — Bandingkan Harga di 5 Marketplace Indonesia',
   description: 'Cari harga termurah produk yang sama di Tokopedia, Shopee, TikTok Shop, Lazada, dan Blibli. Official store only.',
   alternates: { canonical: '/' },
+  openGraph: {
+    title: 'Compare Price — Bandingkan Harga di 5 Marketplace Indonesia',
+    description: 'Cari harga termurah produk yang sama di Tokopedia, Shopee, TikTok Shop, Lazada, dan Blibli. Official store only.',
+    url: 'https://www.compare-price.web.id',
+    siteName: 'Compare Price',
+    locale: 'id_ID',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Compare Price — Bandingkan Harga di 5 Marketplace Indonesia',
+    description: 'Cari harga termurah produk yang sama di Tokopedia, Shopee, TikTok Shop, Lazada, dan Blibli.',
+  },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

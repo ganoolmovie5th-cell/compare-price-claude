@@ -13,10 +13,11 @@ function formatPrice(n: number) {
 
 export default function Home() {
   const [products, setProducts] = useState<Product[]>([])
+  const [loaded, setLoaded] = useState(false)
   const [search, setSearch] = useState('')
 
   useEffect(() => {
-    fetch('/data/products.json').then(r => r.json()).then(setProducts)
+    fetch('/data/products.json').then(r => r.json()).then(setProducts).finally(() => setLoaded(true))
   }, [])
 
   const filtered = search
@@ -50,7 +51,17 @@ export default function Home() {
           {search ? `Hasil: "${search}"` : 'Produk Populer'}
         </h2>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6" aria-busy={!loaded}>
+          {!loaded && [0, 1, 2].map(i => (
+            <div key={i} className="bg-white rounded-2xl border border-gray-100 overflow-hidden animate-pulse">
+              <div className="h-48 bg-surface" />
+              <div className="p-5 space-y-3">
+                <div className="h-4 bg-surface rounded w-3/4" />
+                <div className="h-6 bg-surface rounded w-1/3" />
+                <div className="h-10 bg-surface rounded-xl" />
+              </div>
+            </div>
+          ))}
           {filtered.map(product => {
             const cheapest = Math.min(...product.prices.filter(p => p.available).map(p => p.price))
             const expensive = Math.max(...product.prices.filter(p => p.available).map(p => p.price))
@@ -102,7 +113,7 @@ export default function Home() {
           })}
         </div>
 
-        {filtered.length === 0 && (
+        {loaded && filtered.length === 0 && (
           <div className="text-center py-20 text-bark/40">
             <p className="text-4xl mb-3">🔍</p>
             <p>Produk tidak ditemukan.</p>
@@ -112,6 +123,9 @@ export default function Home() {
 
       <footer className="text-center py-8 text-bark/40 text-sm border-t">
         Compare Price &copy; 2026 — Harga dari official store. Update berkala.
+        <div className="mt-2">
+          <Link href="/privasi" className="underline hover:text-bark/70">Kebijakan Privasi</Link>
+        </div>
       </footer>
     </main>
   )
